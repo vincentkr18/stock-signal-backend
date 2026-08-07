@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local database — regenerated on boot, and price history is re-fetchable
+data/
+*.db
+*.db-wal
+*.db-shm
