@@ -19,13 +19,22 @@ SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
 
 
 def get_db_path() -> Path:
-    return Path(os.environ.get("SIGNALS_DB_PATH", DEFAULT_DB_PATH))
+    env_path = os.environ.get("SIGNALS_DB_PATH")
+    if env_path:
+        return Path(env_path)
+    if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+        return Path("/tmp/signals.db")
+    return DEFAULT_DB_PATH
 
 
 def connect(db_path: Path | str | None = None) -> sqlite3.Connection:
     path = Path(db_path) if db_path else get_db_path()
     if path != Path(":memory:"):
-        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+        except (OSError, PermissionError):
+            path = Path("/tmp/signals.db")
+            path.parent.mkdir(parents=True, exist_ok=True)
 
     # No detect_types: sqlite3's built-in TIMESTAMP converter is deprecated and
     # only parses "YYYY-MM-DD HH:MM:SS", so it chokes on the ISO-8601 strings
