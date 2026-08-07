@@ -1,4 +1,4 @@
-"""Holdings (§4.6) and watchlist (§4.7) endpoints."""
+"""Holdings (§4.6) and watchlist (§4.7) endpoints. Configured with explicit Response class for status_code 204."""
 
 from __future__ import annotations
 
