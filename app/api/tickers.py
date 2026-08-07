@@ -6,7 +6,7 @@ import json
 import sqlite3
 
 import pandas as pd
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response
 
 from app.api.deps import (
     fetch_series,
@@ -105,7 +105,7 @@ def _backfill(symbol: str) -> None:
                 signal_engine.regenerate_for_ticker(conn, ticker_id)
 
 
-@router.delete("/{symbol}", status_code=204)
+@router.delete("/{symbol}", status_code=204, response_class=Response)
 def delete_ticker(
     symbol: str, conn: sqlite3.Connection = Depends(get_db)
 ) -> None:
