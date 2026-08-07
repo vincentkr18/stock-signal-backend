@@ -105,7 +105,7 @@ def _backfill(symbol: str) -> None:
                 signal_engine.regenerate_for_ticker(conn, ticker_id)
 
 
-@router.delete("/{symbol}", status_code=204, response_class=Response)
+@router.delete("/{symbol}", status_code=204, response_class=Response, response_model=None)
 def delete_ticker(
     symbol: str, conn: sqlite3.Connection = Depends(get_db)
 ) -> None:

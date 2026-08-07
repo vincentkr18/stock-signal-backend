@@ -129,7 +129,7 @@ def close_holding(
     return Holding(**holdings_svc.evaluate_holding(row, frame, row["symbol"]).__dict__)
 
 
-@router.delete("/holdings/{holding_id}", status_code=204, response_class=Response)
+@router.delete("/holdings/{holding_id}", status_code=204, response_class=Response, response_model=None)
 def delete_holding(holding_id: int, conn: sqlite3.Connection = Depends(get_db)) -> None:
     cursor = conn.execute("DELETE FROM holdings WHERE id = ?", (holding_id,))
     if cursor.rowcount == 0:
@@ -186,7 +186,7 @@ def add_watchlist(
     )
 
 
-@router.delete("/watchlist/{item_id}", status_code=204, response_class=Response)
+@router.delete("/watchlist/{item_id}", status_code=204, response_class=Response, response_model=None)
 def delete_watchlist(item_id: int, conn: sqlite3.Connection = Depends(get_db)) -> None:
     cursor = conn.execute("DELETE FROM watchlist WHERE id = ?", (item_id,))
     if cursor.rowcount == 0:
